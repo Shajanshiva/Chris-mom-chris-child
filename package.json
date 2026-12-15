@@ -1,0 +1,19 @@
+{
+  "name": "chris-mom-chris-child",
+  "version": "1.0.0",
+  "description": "The Chris Mom – Chris Child Christmas game: sign in with Google, draw secret pairs, send anonymous messages, guess and reveal.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env server.js --dev",
+    "test": "node --env-file-if-exists=.env --test"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "pg": "^8.23.1"
+  }
+}
