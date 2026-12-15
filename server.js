@@ -93,12 +93,21 @@ function serveStatic(req, res, pathname) {
   } catch {
     rel = "/";
   }
-  let file = path.join(PUBLIC, path.normalize(rel === "/" ? "/index.html" : rel));
-  if (!file.startsWith(PUBLIC + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) file = path.join(PUBLIC, "index.html");
+  const publicDir = fs.existsSync(PUBLIC) ? PUBLIC : path.join(process.cwd(), "public");
+  let file = path.join(publicDir, path.normalize(rel === "/" ? "/index.html" : rel));
+  if (!file.startsWith(publicDir + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    file = path.join(publicDir, "index.html");
+  }
+  if (!fs.existsSync(file)) {
+    res.writeHead(404);
+    return res.end();
+  }
   res.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream", "cache-control": "no-cache" });
   if (req.method === "HEAD") return res.end();
   fs.createReadStream(file).pipe(res);
 }
+
+export default createHandler(loadConfig());
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const config = loadConfig();
